@@ -1,0 +1,108 @@
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--primary-light) 100%);
+  padding: 80px 24px;
+  padding-top: 120px;
+}
+
+.notfound-container {
+  text-align: center;
+  max-width: 600px;
+}
+
+.notfound-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 8rem;
+  font-weight: 900;
+  font-family: var(--font);
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.n4 {
+  background: linear-gradient(135deg, var(--primary), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gear {
+  font-size: 6rem;
+  animation: spin 4s linear infinite;
+  display: inline-block;
+  filter: none;
+  -webkit-text-fill-color: initial;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.notfound-title {
+  font-size: 2rem;
+  font-family: var(--font);
+  color: var(--dark);
+  margin-bottom: 16px;
+}
+
+.notfound-desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.notfound-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.notfound-links p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.quick-links {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.quick-links a {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.quick-links a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .notfound-number { font-size: 5rem; }
+  .gear { font-size: 4rem; }
+  .notfound-title { font-size: 1.5rem; }
+}

@@ -1,0 +1,80 @@
+.services-header { background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%); padding: 40px 0; }
+.services-header .page-title { color: #fff; margin-bottom: 4px; }
+
+.services-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+
+/* Sidebar */
+.filters-sidebar {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  padding: 24px;
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+.filters-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.filters-header h3 { font-size: 1.1rem; }
+.clear-btn { background: none; border: none; color: var(--primary); font-size: 0.85rem; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; transition: var(--transition); }
+.clear-btn:hover { background: var(--primary-light); }
+
+.filter-group { margin-bottom: 24px; }
+.filter-group label { display: block; font-weight: 700; font-size: 0.88rem; color: var(--dark); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.filter-search { position: relative; }
+.filter-search .fs-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.filter-search input { width: 100%; padding: 10px 12px 10px 36px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; outline: none; transition: var(--transition); }
+.filter-search input:focus { border-color: var(--primary); }
+
+.category-list { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; }
+.cat-filter-btn { text-align: left; background: none; border: none; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.88rem; cursor: pointer; color: var(--text); transition: var(--transition); font-family: var(--font-body); display: flex; justify-content: space-between; }
+.cat-filter-btn:hover, .cat-filter-btn.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+.cat-filter-btn span { color: var(--text-muted); font-size: 0.8rem; }
+
+.price-range { display: flex; align-items: center; gap: 8px; }
+.price-range input { flex: 1; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; outline: none; }
+.price-range span { color: var(--text-muted); flex-shrink: 0; }
+
+/* Toolbar */
+.services-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.filter-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+.filter-toggle-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; position: absolute; top: 8px; right: 8px; }
+
+.sort-select { position: relative; }
+.sort-select select { padding: 10px 36px 10px 16px; border: 1.5px solid var(--border); border-radius: 50px; font-size: 0.9rem; font-weight: 500; appearance: none; background: #fff; cursor: pointer; outline: none; font-family: var(--font-body); color: var(--text); }
+.sort-select select:focus { border-color: var(--primary); }
+.select-arrow { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); }
+
+.active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-tag { display: flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 50px; font-size: 0.82rem; font-weight: 600; }
+.filter-tag button { background: none; border: none; color: var(--primary); cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; }
+
+/* Pagination */
+.pagination { display: flex; justify-content: center; gap: 8px; margin-top: 40px; flex-wrap: wrap; }
+.pagination button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: var(--font-body); color: var(--text); }
+.pagination button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.pagination button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pagination button:first-child, .pagination button:last-child { width: auto; padding: 0 16px; border-radius: 50px; }
+
+@media (max-width: 900px) {
+  .services-layout { grid-template-columns: 1fr; }
+  .filters-sidebar { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; border-radius: 0; max-height: 100vh; display: none; }
+  .filters-sidebar.open { display: block; overflow-y: auto; }
+  .filter-toggle-btn { display: flex; }
+}
